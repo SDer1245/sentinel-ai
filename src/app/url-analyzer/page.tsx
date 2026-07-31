@@ -16,7 +16,7 @@ import { Globe, ArrowLeft, Sparkles, Send, ShieldCheck, Lock, AlertCircle } from
  * Accepts all valid global URLs, domains, IP addresses, subdomains, and ports,
  * while cleanly rejecting plain arbitrary words.
  */
-export function isValidURLFormat(input: string): boolean {
+function isValidURLFormat(input: string): boolean {
   const trimmed = input.trim();
   if (!trimmed) return false;
 
