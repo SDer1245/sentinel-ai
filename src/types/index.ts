@@ -16,12 +16,13 @@ export interface ThreatAnalysisResult {
   title: string;
   summary: string;
   threatDetails: string[];
+  threatVectors?: any[];
   recommendedAction: string;
   confidenceScore: number;
   detectedVectors: {
     label: string;
-    risk: 'high' | 'medium' | 'low';
-    description: string;
+    risk: string;
+    description?: string;
   }[];
   officialHelplineAction?: string;
 }

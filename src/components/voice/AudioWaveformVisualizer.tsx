@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Play, Pause, Volume2, Activity } from 'lucide-react';
+import React, { useState } from 'react';
+import { Play, Pause, Activity } from 'lucide-react';
 
 interface AudioWaveformVisualizerProps {
   duration?: string;
@@ -14,7 +14,7 @@ export const AudioWaveformVisualizer: React.FC<AudioWaveformVisualizerProps> = (
 }) => {
   const [playing, setPlaying] = useState(externalIsPlaying);
 
-  // Generate 40 random waveform height bars
+  // Generate 42 random waveform height bars
   const bars = Array.from({ length: 42 }).map((_, i) => Math.floor(Math.sin(i * 0.4) * 35 + 45));
 
   return (
@@ -39,7 +39,7 @@ export const AudioWaveformVisualizer: React.FC<AudioWaveformVisualizerProps> = (
         {bars.map((h, i) => (
           <div
             key={i}
-            style={{ height: `${playing ? Math.max(15, (h * Math.random() * 1.2).toFixed(0)) : h}%` }}
+            style={{ height: `${playing ? Math.max(15, Math.round(h * Math.random() * 1.2)) : h}%` }}
             className={`flex-1 rounded-full transition-all duration-150 ${
               i < 18 ? 'bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.4)]' : 'bg-slate-700'
             }`}

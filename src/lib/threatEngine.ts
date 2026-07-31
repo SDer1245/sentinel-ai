@@ -36,16 +36,19 @@ export function analyzeThreatInput(input: string, category: ScamCategory): Threa
       matchedVectors.push({ label: 'Mule Account Transfer Demand', risk: 'high' as const, description: 'Instructs victim to transfer funds to unverified "RBI Clearance Accounts" (Cyber Mule Network).' });
     }
 
+    const vectors = matchedVectors.length ? matchedVectors : [
+      { label: 'Authority Impersonation', risk: 'high', description: 'Fake police officer uniform over video call.' },
+      { label: 'Psychological Coercion', risk: 'high', description: 'Threatens immediate arrest if call is disconnected.' },
+    ];
+
     return {
       riskScore: 99,
       severity: 'CRITICAL',
       category: 'DIGITAL_ARREST',
       title: 'HIGH RISK: Digital Arrest Extortion Scam Detected',
       summary: 'Authentic Law Enforcement Notice: Indian Law Enforcement agencies (CBI, State Police, Narcotics Control Bureau, ED) NEVER conduct "Digital Arrests", trials, or fine collections via Skype, WhatsApp, or video calls under Bharatiya Nagarik Suraksha Sanhita (BNSS 2023) or CrPC.',
-      threatVectors: matchedVectors.length ? matchedVectors : [
-        { label: 'Authority Impersonation', risk: 'high', description: 'Fake police officer uniform over video call.' },
-        { label: 'Psychological Coercion', risk: 'high', description: 'Threatens immediate arrest if call is disconnected.' },
-      ],
+      threatVectors: vectors,
+      detectedVectors: vectors,
       threatDetails: [
         'No Indian police force possesses legal authority to order "Digital Arrests" via online video calls.',
         'Official summons are issued physically or via verified government e-mail (.gov.in domain).',
@@ -73,17 +76,20 @@ export function analyzeThreatInput(input: string, category: ScamCategory): Threa
     const isSuspiciousVPA = /rbi|refund|cashback|claim|support|customer|reward|scratch/i.test(text);
 
     if (isSuspiciousVPA || text.includes('collect')) {
+      const upiVectors = [
+        { label: 'PIN Debit Trap', risk: 'high', description: 'Disguises a payment debit collect request as a "cashback" or "refund" credit.' },
+        { label: 'Deceptive VPA Handle', risk: 'high', description: 'Uses deceptive handles (e.g. cashback-reward@ybl) not registered in NPCI merchant database.' },
+        { label: 'Soundbox Mismatch', risk: 'high', description: 'Lacks verified physical soundbox audio confirmation pairing.' },
+      ];
+
       return {
         riskScore: 96,
         severity: 'CRITICAL',
         category: 'UPI_SPOOF',
         title: 'CRITICAL: Fraudulent UPI VPA / PIN Collect Trap',
         summary: 'Official NPCI Security Directive: Entering your UPI PIN ALWAYS DEBITS funds from your bank account. UPI PIN is NEVER required to RECEIVE money.',
-        threatVectors: [
-          { label: 'PIN Debit Trap', risk: 'high', description: 'Disguises a payment debit collect request as a "cashback" or "refund" credit.' },
-          { label: 'Deceptive VPA Handle', risk: 'high', description: 'Uses deceptive handles (e.g. cashback-reward@ybl) not registered in NPCI merchant database.' },
-          { label: 'Soundbox Mismatch', risk: 'high', description: 'Lacks verified physical soundbox audio confirmation pairing.' },
-        ],
+        threatVectors: upiVectors,
+        detectedVectors: upiVectors,
         threatDetails: [
           'VPA uses keywords ("cashback", "refund") prohibited for consumer handles under NPCI Merchant Guidelines.',
           'Associated VPA exhibits zero transaction history with accredited acquiring banks.',
@@ -108,16 +114,19 @@ export function analyzeThreatInput(input: string, category: ScamCategory): Threa
     text.includes('update') ||
     text.includes('apk')
   ) {
+    const apkVectors = [
+      { label: 'SMS Interception Trojan', description: 'Requests READ_SMS and RECEIVE_SMS permissions to steal 2FA bank OTPs.', risk: 'high' },
+      { label: 'Typosquatting Domain', description: 'Domain impersonates official banking portal (e.g. sbi-kyc-service.com).', risk: 'high' },
+    ];
+
     return {
       riskScore: 98,
       severity: 'CRITICAL',
       category: 'PHISHING_APK',
       title: 'CRITICAL: Malicious Banking Trojan APK / Phishing Link',
       summary: 'Threat Feed Warning: This APK file or URL is an unverified third-party Trojan payload designed to steal SMS OTPs and execute Remote Access Trojan (RAT) commands.',
-      threatVectors: [
-        { label: 'SMS Interception Trojan', reason: 'Requests READ_SMS and RECEIVE_SMS permissions to steal 2FA bank OTPs.', risk: 'high' },
-        { label: 'Typosquatting Domain', reason: 'Domain impersonates official banking portal (e.g. sbi-kyc-service.com).', risk: 'high' },
-      ],
+      threatVectors: apkVectors,
+      detectedVectors: apkVectors,
       threatDetails: [
         'File origin is outside official Google Play Store / Apple App Store.',
         'Contains Remote Access Trojan (RAT) code capable of screen mirroring.',
@@ -132,16 +141,19 @@ export function analyzeThreatInput(input: string, category: ScamCategory): Threa
   // ---------------------------------------------------------------------------
   // 4. BASELINE / CLEAN PAYLOAD ANALYSIS
   // ---------------------------------------------------------------------------
+  const cleanVectors = [
+    { label: 'Domain Reputation', risk: 'low', description: 'Clean history across CERT-In & NPCI merchant registries.' },
+    { label: 'Linguistic Entropy', risk: 'low', description: 'No high-pressure coercion keywords identified.' },
+  ];
+
   return {
     riskScore: 4,
     severity: 'SAFE',
     category,
     title: 'VERIFIED LOW RISK: Genuine Transaction Profile',
     summary: 'Analyzed against 4.85M known attack models. Payload aligns with NPCI verified merchant standards and accredited banking rails.',
-    threatVectors: [
-      { label: 'Domain Reputation', risk: 'low', description: 'Clean history across CERT-In & NPCI merchant registries.' },
-      { label: 'Linguistic Entropy', risk: 'low', description: 'No high-pressure coercion keywords identified.' },
-    ],
+    threatVectors: cleanVectors,
+    detectedVectors: cleanVectors,
     threatDetails: [
       'Structure matches benign financial communications.',
       'No hidden malware APK extensions or suspicious VPA redirections.',

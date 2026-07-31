@@ -9,7 +9,7 @@ interface AcousticRiskChartsProps {
   result: VoiceAnalysisResult;
 }
 
-export const AcousticRiskCharts: React.FC =<AcousticRiskChartsProps> ({ result }) => {
+export const AcousticRiskCharts: React.FC<AcousticRiskChartsProps> = ({ result }) => {
   const flags = [
     { label: 'OTP & Credentials Demand', detected: result.detectedFlags.otpRequest, icon: <KeyRound className="w-4 h-4 text-rose-400" /> },
     { label: 'Official Institution Impersonation', detected: result.detectedFlags.bankImpersonation, icon: <Building2 className="w-4 h-4 text-amber-400" /> },
