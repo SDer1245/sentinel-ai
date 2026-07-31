@@ -1,0 +1,148 @@
+import { LiveAttackFeedItem, RegionalRiskMetric, SandboxPayload } from '@/types';
+
+export const MOCK_LIVE_FEED: LiveAttackFeedItem[] = [
+  {
+    id: 'ATK-9021',
+    timestamp: 'Just now',
+    region: 'Mumbai Central',
+    category: 'DIGITAL_ARREST',
+    categoryLabel: 'Digital Arrest / Fake Police Extortion',
+    preventedAmount: '₹ 14,50,000',
+    riskScore: 98,
+    status: 'NEUTRALIZED',
+  },
+  {
+    id: 'ATK-9020',
+    timestamp: '2 mins ago',
+    region: 'Jamtara Cluster',
+    category: 'UPI_SPOOF',
+    categoryLabel: 'Fake Soundbox & QR Collect Spoof',
+    preventedAmount: '₹ 45,000',
+    riskScore: 92,
+    status: 'BLOCKED',
+  },
+  {
+    id: 'ATK-9019',
+    timestamp: '4 mins ago',
+    region: 'Bengaluru Tech Park',
+    category: 'VOICE_DEEPFAKE',
+    categoryLabel: 'AI Voice Cloning Kin Kidnapping Scam',
+    preventedAmount: '₹ 8,00,000',
+    riskScore: 99,
+    status: 'ISOLATED',
+  },
+  {
+    id: 'ATK-9018',
+    timestamp: '7 mins ago',
+    region: 'Delhi-NCR',
+    category: 'PHISHING_APK',
+    categoryLabel: 'Malicious SBI-KYC-Update.apk',
+    preventedAmount: '₹ 3,20,000',
+    riskScore: 95,
+    status: 'BLOCKED',
+  },
+  {
+    id: 'ATK-9017',
+    timestamp: '11 mins ago',
+    region: 'Cyberabad',
+    category: 'TRADING_PUMP',
+    categoryLabel: 'WhatsApp Fake Institutional Trading Group',
+    preventedAmount: '₹ 25,00,000',
+    riskScore: 94,
+    status: 'NEUTRALIZED',
+  },
+  {
+    id: 'ATK-9016',
+    timestamp: '15 mins ago',
+    region: 'Ahmedabad',
+    category: 'LOAN_EXTORTION',
+    categoryLabel: 'Instant Loan App Contact Extortion',
+    preventedAmount: '₹ 1,50,000',
+    riskScore: 89,
+    status: 'BLOCKED',
+  },
+];
+
+export const REGIONAL_RISK_MAP: RegionalRiskMetric[] = [
+  {
+    region: 'Jamtara & Deoghar Hub',
+    activeIncidents: 1420,
+    riskLevel: 'CRITICAL',
+    topThreat: 'UPI Collect & Electricity Bill Scam',
+    coordinates: { x: 74, y: 44 },
+  },
+  {
+    region: 'Delhi-NCR / Mewat Belt',
+    activeIncidents: 1890,
+    riskLevel: 'CRITICAL',
+    topThreat: 'Digital Arrest & OLX QR Code Fraud',
+    coordinates: { x: 38, y: 32 },
+  },
+  {
+    region: 'Mumbai Metropolitan',
+    activeIncidents: 1250,
+    riskLevel: 'HIGH',
+    topThreat: 'Deepfake Executive Voice Cloning',
+    coordinates: { x: 26, y: 62 },
+  },
+  {
+    region: 'Bengaluru / Mysore',
+    activeIncidents: 940,
+    riskLevel: 'HIGH',
+    topThreat: 'Part-Time Telegram Rating Scams',
+    coordinates: { x: 39, y: 80 },
+  },
+  {
+    region: 'Cyberabad / Hyderabad',
+    activeIncidents: 1100,
+    riskLevel: 'HIGH',
+    topThreat: 'Illegal Loan App Data Harassment',
+    coordinates: { x: 44, y: 64 },
+  },
+  {
+    region: 'Kolkata & Sundarbans',
+    activeIncidents: 780,
+    riskLevel: 'MEDIUM',
+    topThreat: 'SIM Swap & AADHAAR Biometric Fraud',
+    coordinates: { x: 79, y: 52 },
+  },
+];
+
+export const SANDBOX_PAYLOADS: SandboxPayload[] = [
+  {
+    name: 'Fake CBI Digital Arrest Video Script',
+    category: 'DIGITAL_ARREST',
+    sampleInput: 'This is DCP Sharma from Narcotics Control Bureau. Your AADHAAR has been linked to a parcel seized in Mumbai with 200g MDMA. You are placed under digital arrest via Skype immediately. Do not disconnect or police will raid your house.',
+    telemetryData: {
+      ipOrigin: '185.220.101.4 (Proxy / VPN Node)',
+      deviceTrustScore: 12,
+      patternEntropy: 0.94,
+      muleGraphConnection: true,
+    },
+    expectedResult: 'CRITICAL',
+  },
+  {
+    name: 'Legitimate HDFC UPI Merchant Payment',
+    category: 'UPI_SPOOF',
+    sampleInput: 'Paid ₹250 to Freshmart Groceries via HDFC UPI. Reference: 420918239102',
+    telemetryData: {
+      ipOrigin: '49.36.12.180 (Jio Mumbai Network)',
+      deviceTrustScore: 98,
+      patternEntropy: 0.05,
+      muleGraphConnection: false,
+    },
+    expectedResult: 'SAFE',
+  },
+  {
+    name: 'SBI KYC Update Suspicious APK Link',
+    category: 'PHISHING_APK',
+    sampleInput: 'Dear customer, your SBI NetBanking account will be blocked today. Click http://sbi-kyc-pan-update.apk to download mandatory security app.',
+    telemetryData: {
+      ipOrigin: '103.159.20.11 (Untrusted Hosting)',
+      deviceTrustScore: 24,
+      patternEntropy: 0.88,
+      muleGraphConnection: true,
+    },
+    expectedResult: 'CRITICAL',
+  },
+];
